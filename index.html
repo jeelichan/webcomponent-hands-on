@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hands On Web Component</title>
+
+  <script src="counter-display.js"></script>
+  <script src="counter-controls.js"></script>
+  <script src="combined-counter.js"></script>
+  <script src="counter-display-b.js"></script>
+  <script src="counter-controls-b.js"></script>
+  <script src="student-badge.js"></script>
+
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    h1 {
+      margin-top: 0;
+    }
+    section {
+      margin-bottom: 24px;
+      padding: 16px;
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Identitas dalam bentuk custom component -->
+  <student-badge name="Axelle Chandra" nim="24/533796/PA/22614"></student-badge>
+
+  <h1>Hands On Web Component</h1>
+
+  <section>
+    <h2>Counter Display + Controls (A)</h2>
+    <counter-display id="displayA" title="Counter A" value="10"></counter-display>
+    <counter-controls id="controlsA"></counter-controls>
+  </section>
+
+  <section>
+    <h2>Combined Counter</h2>
+    <combined-counter title="Combined Counter" value="5"></combined-counter>
+  </section>
+
+  <section>
+    <h2>Counter Display + Controls (B)</h2>
+    <counter-display-b id="displayB" title="Counter B (step 5)" value="0"></counter-display-b>
+    <counter-controls-b target="displayB"></counter-controls-b>
+  </section>
+
+  <script>
+    const displayA = document.getElementById('displayA');
+    const controlsA = document.getElementById('controlsA');
+
+    controlsA.addEventListener('count-change', (event) => {
+      const delta = event.detail.delta;
+      const current = parseInt(displayA.value, 10) || 0;
+      displayA.value = current + delta;
+    });
+  </script>
+</body>
+</html>
+
